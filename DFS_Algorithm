@@ -1,0 +1,33 @@
+#include <stdio.h>
+#define MAX 100
+
+void dfs(int adj[MAX][MAX], int visited[MAX], int start, int n) {
+    visited[start] = 1;
+    printf("%d ", start);
+    for (int i = 0; i < n; i++) {
+        if (adj[start][i] && !visited[i]) {
+            dfs(adj, visited, i, n);
+        }
+    }
+}
+int main() {
+    int n, adj[MAX][MAX], visited[MAX], start;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+    printf("Enter adjacency matrix:\n");
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            scanf("%d", &adj[i][j]);
+
+    printf("Enter starting vertex (0 to n-1): ");
+    scanf("%d", &start);
+
+    for (int i = 0; i < n; i++)
+        visited[i] = 0;
+    printf("DFS traversal: ");
+    dfs(adj, visited, start, n);
+    printf("\n");
+
+    return 0;
+}
